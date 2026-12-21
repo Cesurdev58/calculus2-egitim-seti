@@ -1,0 +1,131 @@
+/* Calculus 2 Eğitim Seti — ortak stil (ekran + baskı) */
+:root {
+  --ink:#1d2330; --mute:#5b6475; --line:#dfe3ea; --bg:#ffffff; --soft:#f6f7fa;
+  --acc:#1f5fbf; --acc2:#e8f0fc;
+  --ok:#1d7a4a; --okbg:#e9f6ef;
+  --warn:#b4471b; --warnbg:#fdf0e9;
+  --puf:#8a5a00; --pufbg:#fff6dc;
+  --life:#00727a; --lifebg:#e3f5f6;
+  --exam:#6a3fb5; --exambg:#f2ecfb;
+  --sans:"Avenir Next","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --serif:"Iowan Old Style","Charter","Georgia",serif;
+  --mono:"SF Mono",Menlo,monospace;
+}
+* { box-sizing:border-box; }
+html { font-size:17px; }
+body { margin:0; color:var(--ink); background:var(--bg); font-family:var(--serif); line-height:1.62;
+       -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+h1,h2,h3,h4,.nav,.chip,.box b.t,.ornek > .baslik,.btn,figcaption,th,.sim .ctl,.toc { font-family:var(--sans); }
+
+/* ---------- yerleşim ---------- */
+.layout { display:grid; grid-template-columns:270px minmax(0,1fr); min-height:100vh; }
+.side { position:sticky; top:0; height:100vh; overflow:auto; border-right:1px solid var(--line); background:var(--soft); padding:18px 14px; font-family:var(--sans); font-size:13.5px; }
+.side a { color:var(--ink); text-decoration:none; display:block; padding:5px 8px; border-radius:6px; }
+.side a:hover { background:#e9edf4; }
+.side a.on { background:var(--acc); color:#fff; }
+.side .logo { font-weight:700; color:var(--acc); font-size:15px; margin:0 8px 12px; letter-spacing:.3px; }
+.side .grp { margin:14px 8px 4px; font-size:11px; letter-spacing:1.2px; text-transform:uppercase; color:var(--mute); }
+.side .no { display:inline-block; width:24px; color:var(--mute); font-variant-numeric:tabular-nums; }
+.side a.on .no { color:#cfe0ff; }
+main { padding:34px 48px 80px; max-width:900px; }
+@media (max-width: 900px) { .layout { grid-template-columns:1fr; } .side { position:static; height:auto; } main { padding:22px 18px 60px; } }
+
+/* ---------- başlıklar ---------- */
+h1 { font-size:2.05rem; line-height:1.15; margin:.2em 0 .5em; color:var(--ink); letter-spacing:-.4px; }
+h1 .kicker { display:block; font-size:.78rem; letter-spacing:2.5px; text-transform:uppercase; color:var(--acc); font-weight:600; margin-bottom:6px; }
+h2 { font-size:1.38rem; margin:2.1em 0 .6em; padding-bottom:.25em; border-bottom:2px solid var(--line); }
+h3 { font-size:1.1rem; margin:1.6em 0 .4em; color:#2c3a55; }
+p { margin:0 0 .85em; }
+ul,ol { margin:0 0 1em; padding-left:1.4em; } li { margin-bottom:.3em; }
+code { font-family:var(--mono); font-size:.86em; background:#eef1f6; padding:1px 4px; border-radius:4px; }
+.lead { font-size:1.08rem; color:#36405a; }
+.hedef { background:var(--acc2); border-radius:10px; padding:12px 18px; margin:0 0 1.4em; }
+.hedef b { font-family:var(--sans); color:var(--acc); font-size:.78rem; letter-spacing:1.3px; text-transform:uppercase; }
+.hedef ul { margin:.3em 0 0; }
+.kaynak { font-family:var(--sans); font-size:.78rem; color:var(--mute); margin-top:-.6em; margin-bottom:1.2em; }
+
+/* ---------- kutular ---------- */
+.box { border-radius:10px; padding:12px 18px; margin:1.1em 0 1.3em; border-left:5px solid; break-inside:avoid; }
+.box b.t .katex { text-transform:none; letter-spacing:0; font-size:1.25em; }
+.box b.t { display:block; font-size:.74rem; letter-spacing:1.3px; text-transform:uppercase; margin-bottom:.35em; }
+.box > :last-child { margin-bottom:0; }
+.tanim  { background:#f1f4fa; border-color:#5b6f96; } .tanim b.t { color:#3d4f75; }
+.teorem { background:var(--acc2); border-color:var(--acc); } .teorem b.t { color:var(--acc); }
+.puf    { background:var(--pufbg); border-color:#e0a400; } .puf b.t { color:var(--puf); }
+.dikkat { background:var(--warnbg); border-color:var(--warn); } .dikkat b.t { color:var(--warn); }
+.hayat  { background:var(--lifebg); border-color:var(--life); } .hayat b.t { color:var(--life); }
+.sinav  { background:var(--exambg); border-color:var(--exam); } .sinav b.t { color:var(--exam); }
+.ozet   { background:var(--okbg); border-color:var(--ok); } .ozet b.t { color:var(--ok); }
+
+/* ---------- örnek ve çözüm ---------- */
+.ornek { border:1px solid var(--line); border-radius:12px; margin:1.4em 0 1.6em; overflow:hidden; background:#fff; }
+.ornek > .baslik { background:#f0f3f8; padding:8px 16px; font-weight:600; font-size:.9rem; color:#2c3a55; border-bottom:1px solid var(--line); }
+.ornek > .baslik .zor { float:right; color:var(--mute); font-weight:500; letter-spacing:1px; }
+.ornek > .soru { padding:12px 18px 4px; }
+.cozum { padding:4px 18px 12px; border-top:1px dashed var(--line); }
+.cozum .adim { display:grid; grid-template-columns:98px minmax(0,1fr); gap:10px; padding:7px 0; border-bottom:1px solid #f1f2f5; }
+.cozum .adim:last-of-type { border-bottom:none; }
+.cozum .adim > .n { overflow-wrap:anywhere; font-family:var(--sans); font-size:.72rem; font-weight:600; color:var(--acc); letter-spacing:.5px; padding-top:3px; text-transform:uppercase; }
+.cozum .adim > div > :last-child { margin-bottom:0; }
+.sonuc { background:var(--okbg); border-radius:8px; padding:8px 14px; margin:.6em 0 .2em; }
+.sonuc::before { content:"SONUÇ"; font-family:var(--sans); font-size:.7rem; font-weight:700; letter-spacing:1.3px; color:var(--ok); margin-right:10px; }
+.kontrol { font-size:.93rem; color:#36405a; background:var(--soft); border-radius:8px; padding:6px 12px; margin:.5em 0 0; }
+.kontrol::before { content:"✓ KONTROL"; font-family:var(--sans); font-size:.68rem; font-weight:700; letter-spacing:1.2px; color:var(--mute); margin-right:10px; }
+.alistirma .cozum { display:none; }
+.alistirma.acik .cozum { display:block; }
+.btn { display:inline-block; margin:2px 18px 12px; padding:6px 14px; border-radius:8px; border:1px solid var(--acc); color:var(--acc); background:#fff; cursor:pointer; font-size:.85rem; font-weight:600; }
+.btn:hover { background:var(--acc2); }
+.alistirma.acik .btn { display:none; }
+
+/* ---------- tablolar, formüller ---------- */
+table { border-collapse:collapse; width:100%; margin:.6em 0 1.2em; font-size:.92rem; break-inside:avoid; }
+th { background:#eef2f8; text-align:left; font-size:.8rem; letter-spacing:.3px; }
+th,td { border:1px solid var(--line); padding:6px 10px; vertical-align:middle; }
+table.isaret td, table.isaret th { text-align:center; }
+.katex-display { margin:.7em 0; overflow-x:auto; overflow-y:hidden; padding:2px 0; }
+.katex { font-size:1.07em; }
+.formul { background:var(--soft); border-radius:10px; padding:4px 14px; margin:.8em 0; }
+.iki { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+@media (max-width: 700px) { .iki { grid-template-columns:1fr; } }
+
+/* ---------- grafik ve simülasyon ---------- */
+.sim, figure.graf { border:1px solid var(--line); border-radius:12px; margin:1.2em 0 1.5em; overflow:hidden; background:#fff; break-inside:avoid; }
+.sim > .sbas { font-family:var(--sans); font-size:.8rem; font-weight:700; letter-spacing:1.2px; text-transform:uppercase; color:#fff; background:#2b3a5a; padding:7px 14px; }
+.sim > .sbas span { font-weight:500; letter-spacing:.2px; text-transform:none; color:#c9d6f0; margin-left:6px; }
+.sim canvas, figure.graf canvas { display:block; width:100%; height:auto; background:#fff; }
+.sim .ctl { display:flex; flex-wrap:wrap; gap:8px 20px; align-items:center; padding:10px 14px; background:var(--soft); border-top:1px solid var(--line); font-size:.85rem; }
+.sim .ctl label { display:flex; align-items:center; gap:8px; }
+.sim .ctl input[type=range] { width:170px; accent-color:var(--acc); }
+.sim .ctl select, .sim .ctl button { font:inherit; padding:3px 8px; border-radius:6px; border:1px solid #c5ccd8; background:#fff; }
+.sim .ctl output { font-family:var(--mono); font-size:.82rem; min-width:3.5em; }
+.sim .oku { padding:9px 14px; font-size:.92rem; border-top:1px solid var(--line); background:#fbfcfe; min-height:2.4em; }
+.sim .ipucu, figure.graf figcaption { padding:8px 14px 10px; font-family:var(--sans); font-size:.8rem; color:var(--mute); border-top:1px solid var(--line); }
+
+/* ---------- gezinme ---------- */
+.nav { display:flex; justify-content:space-between; gap:12px; margin-top:3em; padding-top:1.2em; border-top:1px solid var(--line); font-size:.9rem; }
+.nav a { color:var(--acc); text-decoration:none; font-weight:600; }
+.chip { display:inline-block; font-size:.72rem; font-weight:600; color:var(--acc); background:var(--acc2); padding:2px 8px; border-radius:20px; margin-right:4px; }
+
+/* ---------- ana sayfa ---------- */
+.toc .bol { display:grid; grid-template-columns:44px minmax(0,1fr); gap:12px; padding:12px 6px; border-bottom:1px solid var(--line); text-decoration:none; color:inherit; }
+.toc .bol:hover { background:var(--soft); }
+.toc .bol .n { font-size:1.35rem; font-weight:700; color:var(--acc); }
+.toc .bol b { display:block; font-size:1rem; }
+.toc .bol small { color:var(--mute); font-size:.82rem; }
+.toc .grp { margin:1.8em 0 .3em; font-size:.75rem; letter-spacing:1.5px; text-transform:uppercase; color:var(--mute); font-weight:700; }
+
+/* ---------- baskı ---------- */
+@page { size:A4; margin:16mm 15mm 18mm 15mm; }
+@media print {
+  html { font-size:10.6pt; }
+  .layout { display:block; } .side, .nav, .btn, .sim .ctl, .ekran { display:none !important; }
+  main { padding:0; max-width:none; }
+  .alistirma .cozum { display:block !important; }
+  section.bolum { break-before:page; }
+  h2, h3 { break-after:avoid; }
+  .ornek { break-inside:auto; }
+  .cozum .adim, .sonuc, .katex-display { break-inside:avoid; }
+  .sim .ipucu::after { content:" (Etkileşimli sürümde kaydırıcılarla değiştirilebilir.)"; }
+}
+.baski-only { display:none; }
+@media print { .baski-only { display:block; } }
